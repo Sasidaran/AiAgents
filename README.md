@@ -1,6 +1,6 @@
 # Copilot agents: Python API web app
 
-This starter demonstrates a coordinated set of GitHub Copilot custom agents for a small task-board web app. The agents are repository profiles in `.github/agents/`; they describe specialist roles, instructions, and available tools. They do not run continuously or start automatically just because the files exist.
+This starter demonstrates a coordinated set of GitHub Copilot custom agents for a small task-board web app using **React + Vite + Tailwind CSS** in the frontend and a **Python Flask** API in the backend. Use the latest stable dependency versions compatible with the project when setting up either stack. The agents are repository profiles in `.github/agents/`; they describe specialist roles, instructions, and available tools. They do not run continuously or start automatically just because the files exist.
 
 ## Agents and sequence
 
@@ -10,9 +10,9 @@ This starter demonstrates a coordinated set of GitHub Copilot custom agents for 
 
 It must perform these dependent stages in order:
 
-1. **`frontend-builder`** builds the browser UI and writes `docs/api-contract.md`. The contract gives the next agent the routes, JSON shapes, and error behavior the UI expects.
-2. **`python-api-builder`** reads that contract and implements the Python endpoints to match it.
-3. **`test-engineer`** tests the combined frontend/API behavior after both implementation stages finish.
+1. **`frontend-builder`** builds the React UI with Tailwind CSS and Vite, and writes `docs/api-contract.md`. The contract gives the next agent the routes, JSON shapes, and error behavior the UI expects.
+2. **`python-api-builder`** reads that contract and implements matching endpoints with Flask.
+3. **`test-engineer`** tests the combined React frontend and Flask API after both implementation stages finish.
 4. The coordinator reviews results and summarizes checks and remaining gaps.
 
 These stages are intentionally sequential: the API depends on the frontend contract, and testing depends on both implementations. The coordinator's prompt enforces that order when the Copilot host supports custom-agent delegation. If it does not, the coordinator is instructed to carry out the same stages itself. You can also select each specialist manually and prompt them in the order above.
