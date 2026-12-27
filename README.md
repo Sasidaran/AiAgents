@@ -1,6 +1,42 @@
-# Copilot agents: Python API web app
+# Daymark task board
 
-This starter demonstrates a coordinated set of GitHub Copilot custom agents for a small task-board web app using **React + Vite + Tailwind CSS** in the frontend and a **Python Flask** API in the backend. Use the latest stable dependency versions compatible with the project when setting up either stack. The agents are repository profiles in `.github/agents/`; they describe specialist roles, instructions, and available tools. They do not run continuously or start automatically just because the files exist.
+Daymark is a small task board built with **React + Vite + Tailwind CSS** and a **Python Flask** API backed by SQLite. Add tasks, mark them complete or reopen them, filter the list, and delete tasks. See [`docs/api-contract.md`](docs/api-contract.md) for the API.
+
+## Run locally
+
+In one terminal, install the Python dependencies and start Flask:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+python backend/app.py
+```
+
+In another terminal, install the frontend dependencies and start Vite:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open <http://127.0.0.1:5173>. Vite proxies `/api` requests to Flask on `127.0.0.1:5000`. Task data is stored in `backend/tasks.sqlite3`.
+
+## Run tests and build
+
+```bash
+# From the repository root, with the virtual environment active
+python -m pytest
+
+# From frontend/
+npm test
+npm run build
+```
+
+## Copilot agent workflow
+
+The repository also contains a coordinated set of Copilot custom agents in `.github/agents/`. They describe specialist roles, tools, and instructions; they do not run automatically.
 
 ## Agents and sequence
 
@@ -10,7 +46,7 @@ This starter demonstrates a coordinated set of GitHub Copilot custom agents for 
 
 It must perform these dependent stages in order:
 
-1. **`frontend-builder`** builds the React UI with Tailwind CSS and Vite, and writes `docs/api-contract.md`. The contract gives the next agent the routes, JSON shapes, and error behavior the UI expects.
+1. **`frontend-builder`** builds the React UI with Tailwind CSS and Vite, and maintains `docs/api-contract.md`.
 2. **`python-api-builder`** reads that contract and implements matching endpoints with Flask.
 3. **`test-engineer`** tests the combined React frontend and Flask API after both implementation stages finish.
 4. The coordinator reviews results and summarizes checks and remaining gaps.

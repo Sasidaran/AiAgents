@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+backend/tasks.sqlite3
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
